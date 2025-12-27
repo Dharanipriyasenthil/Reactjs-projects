@@ -14,6 +14,7 @@ const Clientreview = () => {
         {id:2, name:"Sophia Turner", img:Sophia, greenimg:Greentick, body:"The UI/UX Improvements Boosted Our User Engagement And Conversions. Truly a Professional Team!", ratings:4.5},
         {id:3, name:"Marcus Lee", img:Marcus, greenimg:Greentick, body:"They Understood Our Brand Vision Perfectly And Delivered A Logo That Stands Out In Our Industry.", ratings:4.5}
     ];
+    const slides = [...clientreview, ...clientreview];
     
   return (
     <div className='clientreview-container'>
@@ -23,23 +24,22 @@ const Clientreview = () => {
             modules={[Autoplay, Pagination]}
             autoplay={{
               delay: 2000,
-              disableOnInteraction: true
+              disableOnInteraction: false
             }}
             pagination={{clickable:true}}
             loop={true}
-            loopFillGroupWithBlank={true}
             speed={600}
             grabCursor={true}
             spaceBetween={20}
             slidesPerView={3}
             breakpoints={{
               0:{slidesPerView:1},
-              760:{slidesPerView:2},
-              1000:{slidesPerView:3}
+              764:{slidesPerView:2},
+              1024:{slidesPerView:3}
             }}
           >
-          {clientreview.map(review => (
-            <SwiperSlide key={review.id}>
+          {slides.map((review, index) => (
+            <SwiperSlide key={index}>
             <div className='client-card'>
               <div className='review-name'>
                 <div className='review-images'>

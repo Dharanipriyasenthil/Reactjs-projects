@@ -27,7 +27,22 @@ const Projects = () => {
     slidesToShow: 4,
     slidesToScroll: 1,
     autoplay: true,
-    arrows: false
+    arrows: false,
+    responsive: [
+      {
+        breakpoint:1024,
+        settings:{ 
+          slidesToShow:2
+        },
+      },
+      {
+        breakpoint:764,
+        settings:{
+          slidesToShow:1
+        },
+      },
+    ],
+    
   }
   return (
     <Element name="projects">

@@ -7,11 +7,15 @@ import { Link } from 'react-scroll';
 import { MdSunny } from 'react-icons/md';
 
 const Header = () => {
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem("theme") === "dark"
+  });
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    document.body.className = darkMode ? "dark" : "light";
+    const theme = darkMode ? "dark" : "light"
+    document.body.className = theme
+    localStorage.setItem("theme", theme)
   },[darkMode]);
 
   return (
@@ -31,8 +35,9 @@ const Header = () => {
               </div>
               <div className={darkMode ? "dark" : "light"}>
                 <button 
+                  type='button'
                   className='themebutton'
-                  onClick={() => setDarkMode(!darkMode)}>
+                  onClick={() => setDarkMode(prev => !prev)}>
                     {darkMode ? <MdSunny/>: <FaMoon/>}
                 </button> 
               </div>
@@ -46,7 +51,7 @@ const Header = () => {
         <div className='mobile-menu'>
           <button 
             className='themebutton'
-            onClick={() => setDarkMode(!darkMode)}>
+            onClick={() => setDarkMode(prev => !prev)}>
                 {darkMode ? <MdSunny/>: <FaMoon/>}
           </button>
           <FaBars className='hamburger' onClick={() => setMenuOpen(true)}/>

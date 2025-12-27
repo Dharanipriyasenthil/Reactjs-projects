@@ -27,6 +27,7 @@ const Footer = () => {
                 <FaTwitter className='twitter'/>
                 <FaYoutube className='youtube'/>
             </div>
+            <div className='footer-align'>
             <div className='footer-content'>
                 <div className='footer-company'>
                     <p>Company</p>
@@ -60,6 +61,7 @@ const Footer = () => {
                     <FiMail className='mail'/>
                     <p>Info@Gmail.Com</p>
                 </div>
+            </div>
             </div>
         </div>
         <div className='footer-button'>
